@@ -10,6 +10,7 @@ WITH
         alt_acc_num
       ) AS alt_acc_num,
       status,
+      coalesce(acc_ownership, 'owned') `acc_ownership`,
       `limit`
     FROM
       (
@@ -19,6 +20,7 @@ WITH
           acc_number,
           alt_acc_num,
           status,
+          acc_ownership,
           arrayMax(
             arrayMap(
               x -> JSONExtractFloat(x, 'limit'),
@@ -57,6 +59,7 @@ SELECT
   a.cust_id AS `Customer ID`,
   a.acc_number AS `Agent ID`,
   p.mobile_num AS `Mobile Number`,
+  a.acc_ownership AS `Account Ownership`,
   a.`limit` AS `Previous Limit`
 FROM
   account_cte a
