@@ -19,8 +19,13 @@
 set -euo pipefail
 
 # Tables whose data is skipped (only CREATE TABLE is kept).
-# Can be overridden with: EXCLUDE_LIST="a,b,c" split_dump.sh ...
-EXCLUDE_LIST="${EXCLUDE_LIST:-otps,voice_call_logs,financial_obligations,monitored_scheduled_task_log_items,financial_obligations_write_off,payment_attempts,heartbeats,float_acc_stmt_imports,chunk_upload_logs,user_login_activities,partner_acc_stmt_requests,stmt_fraud_detections,tasks,flagged_customers,holder_name_retrieval_requests,holder_name_retrieval_temp,internal_transfers,sales,sales_txns,notification_logs,notifications,loan_event_times,field_visits,call_logs,lead_field_visits,football_matches,football_predictions,crb_upstreams,inbound_voice_call_logs}"
+# The list is EXCLUDE_LIST in <db_import>/.env; override it for one run with:
+#   EXCLUDE_LIST="a,b,c" split_dump.sh ...
+. "$(cd "$(dirname "$0")" && pwd)/load_env.sh"
+EXCLUDE_LIST="${EXCLUDE_LIST:-}"
+if [ -z "$EXCLUDE_LIST" ]; then
+  echo "Warning: EXCLUDE_LIST is empty (see .env), data of ALL tables will be kept." >&2
+fi
 
 usage() {
   echo "Usage: $0 /PATH/TO/DUMP.sql /PATH/TO/CHUNK_DIR [--schema-only] [--data-only]" >&2

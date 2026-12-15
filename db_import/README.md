@@ -86,7 +86,7 @@ Each day's S3 folder contains three files (`.gz`/`.zst` are decompressed automat
    4. recreate views / routines last.
 4. Print a summary (`flow_api: OK`, `other DBs: OK`) and the total time.
 
-Data is skipped for the tables in `EXCLUDE_LIST` (top of `scripts/split_dump.sh`);
+Data is skipped for the tables in `EXCLUDE_LIST` (in `.env`);
 they keep their (empty) structure from the schema file.
 
 ## Commands and parameters
@@ -203,7 +203,7 @@ Every `.env` variable can be overridden for one run, plus:
 |---|---|---|
 | `MYSQL_DATABASE` | import flow_api into another database | `MYSQL_DATABASE=flow_test import_dump 17-11-2026` |
 | `SKIP_DATABASES` | extra databases in `full_dbs` to skip | `SKIP_DATABASES=db1,db2 import_dump 17-11-2026` |
-| `EXCLUDE_LIST` | tables whose data is skipped (replaces the list in `split_dump.sh`) | `EXCLUDE_LIST=otps,heartbeats import_dump 17-11-2026` |
+| `EXCLUDE_LIST` | tables whose data is skipped (replaces the list in `.env`) | `EXCLUDE_LIST=otps,heartbeats import_dump 17-11-2026` |
 | `LOCAL_DUMP_DIR` | download folder | `LOCAL_DUMP_DIR=/data/dumps import_dump 17-11-2026` |
 | `DECOMPRESS_RATIO` | decompressed size = compressed size x this, for the disk space check (default 8) | `DECOMPRESS_RATIO=6 import_dump 17-11-2026` |
 | `MIN_FREE_GB` | disk space to keep free on top of the estimate (default 2) | `MIN_FREE_GB=0 import_dump 17-11-2026` |
