@@ -1,3 +1,5 @@
 .env
 Export
 result
+db_import/logs
+db_import/dumps
